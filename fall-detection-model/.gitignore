@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Generated output
+output_warning_video.mp4
+fall_screenshots/
+
+# Model files
+*.pt
+*.onnx
+*.engine
+
+# Test output
+fall_test_output.mp4
+
+# Logs
+*.log
+
+# Coverage and test cache
+.coverage
+htmlcov/
+.pytest_cache/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
