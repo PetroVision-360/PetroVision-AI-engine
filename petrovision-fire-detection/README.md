@@ -37,24 +37,66 @@ To prevent false positives on non-fire light sources and warm colors, the traini
 
 ## Project Structure
 
-```text
-fire-detection/
-├── Media/
-│   ├── test_1.jpg
-│   ├── test_2.jpg
-│   ├── test_3.jpg
-│   └── true_neg_test.jpg
-├── notebooks/
-│   ├── fire_obj_det.ipynb
-│   └── fire_det_test.ipynb
-├── results/
-│   ├── weights/
-│   │   └── best.pt
-│   ├── args.yaml
-│   ├── labels.jpg
-│   └── results.csv
-├── extract_fire_only.py
-├── extract_negatives.py
-├── merge_pos_and_neg.py
-├── verify_dataset.py
-└── README.md
+    fire-detection/
+    ├── Media
+    ├── notebooks/
+    │   ├── fire_obj_det.ipynb
+    │   └── fire_det_test.ipynb
+    ├── results/
+    │   ├── weights/
+    │   │   └── best.pt
+    │   ├── args.yaml
+    │   ├── labels.jpg
+    │   └── results.csv
+    ├── extract_fire_only.py
+    ├── extract_negatives.py
+    ├── merge_pos_and_neg.py
+    ├── verify_dataset.py
+    └── README.md
+
+> Full training hyperparameters, per-epoch logs, and saved checkpoints (`best.pt`) are organized inside `results/`.
+
+### Sample Predictions
+
+Tests the model across random validation batches to verify accurate fire localization and bounding-box confidence across indoor, outdoor, and background scenes.
+
+![Validation Sample Predictions 1](Media/test_1.jpg)
+
+![Validation Sample Predictions 2](Media/test_2.jpg)
+
+![Validation Sample Predictions 3](Media/test_3.jpg)
+
+### Hard-Negative False-Positive Avoidance Test
+
+Demonstrates that the model successfully avoids false alarms on challenging orange, yellow, and red non-fire distractors (oranges, traffic cones, amber LED lights, and high-visibility safety vests), classifying every sample cleanly as `NO FIRE`.
+
+![Hard-Negative False-Positive Avoidance Test](Media/true_neg_test.jpg)
+
+### Dataset Label Distribution
+
+Bounding box spatial distribution and aspect ratio analysis across the training set.
+
+![Dataset Label Distribution](results/labels.jpg)
+
+## Output Directories
+
+| Output | Location |
+| --- | --- |
+| Best model weights | `results/weights/best.pt` |
+| Training hyperparameters | `results/args.yaml` |
+| Per-epoch training metrics | `results/results.csv` |
+| Dataset label distribution | `results/labels.jpg` |
+
+## Troubleshooting & Known Limitations
+
+- **Small or distant flames:** Very small light sources (such as a distant match or lighter) occupy few pixels at `640x640`; lowering the confidence threshold (`conf=0.15`–`0.25`) improves sensitivity.
+- **Intense warm reflections:** Direct sunlight glare or bright orange LEDs may still trigger brief single-frame detections at low thresholds; raising `conf` to `0.40`–`0.50` reduces false alarms.
+- **Low-light noise:** High camera sensor noise in dark rooms can distort flame color and edge features.
+
+## License
+
+![License](https://shields.io) ![Copyright](https://shields.io)
+
+This project is **Proprietary & Closed Source**. All rights reserved.
+
+See the full terms in [LICENSE](LICENSE).
