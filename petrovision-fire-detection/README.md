@@ -1,14 +1,8 @@
 # Fire Detection Model
 
-Real-time fire detection using deep learning object detection with hard-negative filtering to eliminate false alarms on warm-toned objects.
-
-![Python](https://shields.io) ![YOLO](https://shields.io) ![License](https://shields.io)
-
-> **Closed Source.** Proprietary software. Copying, modification, distribution, or reuse requires written permission. See [License](#license).
-
 ## Features
 
-- Detects active `fire` instances as a dedicated single-class (`nc: 1`) object detector.
+- Detects active `fire` instances as a dedicated single-class object detector.
 - Trained with over **12,200 hard-negative samples** (yellow, orange, and red distractors) to suppress false positives.
 - Includes end-to-end dataset preprocessing scripts for class filtering, negative extraction, merging, and integrity verification.
 - Includes Kaggle training and interactive evaluation notebooks (`fire_obj_det.ipynb` and `fire_det_test.ipynb`).
@@ -72,11 +66,6 @@ Demonstrates that the model successfully avoids false alarms on challenging oran
 
 ![Hard-Negative False-Positive Avoidance Test](Media/true_neg_test.jpg)
 
-### Dataset Label Distribution
-
-Bounding box spatial distribution and aspect ratio analysis across the training set.
-
-![Dataset Label Distribution](results/labels.jpg)
 
 ## Output Directories
 
@@ -90,13 +79,3 @@ Bounding box spatial distribution and aspect ratio analysis across the training 
 ## Troubleshooting & Known Limitations
 
 - **Small or distant flames:** Very small light sources (such as a distant match or lighter) occupy few pixels at `640x640`; lowering the confidence threshold (`conf=0.15`–`0.25`) improves sensitivity.
-- **Intense warm reflections:** Direct sunlight glare or bright orange LEDs may still trigger brief single-frame detections at low thresholds; raising `conf` to `0.40`–`0.50` reduces false alarms.
-- **Low-light noise:** High camera sensor noise in dark rooms can distort flame color and edge features.
-
-## License
-
-![License](https://shields.io) ![Copyright](https://shields.io)
-
-This project is **Proprietary & Closed Source**. All rights reserved.
-
-See the full terms in [LICENSE](LICENSE).
